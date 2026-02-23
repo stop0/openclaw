@@ -23,6 +23,7 @@ export const en: TranslationMap = {
   },
   tabs: {
     agents: "Agents",
+    automation: "Automation",
     overview: "Overview",
     channels: "Channels",
     instances: "Instances",
@@ -38,6 +39,7 @@ export const en: TranslationMap = {
   },
   subtitles: {
     agents: "Manage agent workspaces, tools, and identities.",
+    automation: "Demo automation with approval gates and live status.",
     overview: "Gateway status, entry points, and a fast health read.",
     channels: "Manage channels and settings.",
     instances: "Presence beacons from connected clients and nodes.",

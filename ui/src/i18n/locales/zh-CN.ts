@@ -23,6 +23,7 @@ export const zh_CN: TranslationMap = {
   },
   tabs: {
     agents: "代理",
+    automation: "自动化",
     overview: "概览",
     channels: "频道",
     instances: "实例",
@@ -38,6 +39,7 @@ export const zh_CN: TranslationMap = {
   },
   subtitles: {
     agents: "管理代理工作区、工具和身份。",
+    automation: "演示自动化、审批与实时状态。",
     overview: "网关状态、入口点和快速健康读取。",
     channels: "管理频道和设置。",
     instances: "来自已连接客户端和节点的在线信号。",
