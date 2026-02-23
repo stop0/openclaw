@@ -15,6 +15,8 @@ export type UiSettings = {
   navCollapsed: boolean; // Collapsible sidebar state
   navGroupsCollapsed: Record<string, boolean>; // Which nav groups are collapsed
   locale?: string;
+  automationBaseUrl?: string;
+  automationApiKey?: string;
 };
 
 export function loadSettings(): UiSettings {
@@ -34,6 +36,8 @@ export function loadSettings(): UiSettings {
     splitRatio: 0.6,
     navCollapsed: false,
     navGroupsCollapsed: {},
+    automationBaseUrl: "http://127.0.0.1:3842",
+    automationApiKey: "",
   };
 
   try {
@@ -80,6 +84,12 @@ export function loadSettings(): UiSettings {
           ? parsed.navGroupsCollapsed
           : defaults.navGroupsCollapsed,
       locale: isSupportedLocale(parsed.locale) ? parsed.locale : undefined,
+      automationBaseUrl:
+        typeof parsed.automationBaseUrl === "string" && parsed.automationBaseUrl.trim()
+          ? parsed.automationBaseUrl.trim()
+          : defaults.automationBaseUrl,
+      automationApiKey:
+        typeof parsed.automationApiKey === "string" ? parsed.automationApiKey : defaults.automationApiKey,
     };
   } catch {
     return defaults;

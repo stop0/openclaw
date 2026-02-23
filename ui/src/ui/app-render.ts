@@ -3,12 +3,22 @@ import { parseAgentSessionKey } from "../../../src/routing/session-key.js";
 import { t } from "../i18n/index.ts";
 import { refreshChatAvatar } from "./app-chat.ts";
 import { renderUsageTab } from "./app-render-usage-tab.ts";
+import type { OpenClawApp } from "./app.ts";
 import { renderChatControls, renderTab, renderThemeToggle } from "./app-render.helpers.ts";
 import type { AppViewState } from "./app-view-state.ts";
 import { loadAgentFileContent, loadAgentFiles, saveAgentFile } from "./controllers/agent-files.ts";
 import { loadAgentIdentities, loadAgentIdentity } from "./controllers/agent-identity.ts";
 import { loadAgentSkills } from "./controllers/agent-skills.ts";
 import { loadAgents } from "./controllers/agents.ts";
+import {
+  approveAutomation,
+  connectAutomation,
+  disconnectAutomation,
+  loadAutomationState,
+  queueDemoActions,
+  skipAutomation,
+  stopAutomation,
+} from "./controllers/automation.ts";
 import { loadChannels } from "./controllers/channels.ts";
 import { loadChatHistory } from "./controllers/chat.ts";
 import {
@@ -700,7 +710,25 @@ export function renderApp(state: AppViewState) {
 
         ${
           state.tab === "automation"
-            ? renderAutomation()
+            ? renderAutomation({
+                state: state.automationState,
+                connected: state.automationConnected,
+                connecting: state.automationConnecting,
+                error: state.automationError,
+                baseUrl: state.settings.automationBaseUrl ?? "http://127.0.0.1:3842",
+                apiKey: state.settings.automationApiKey ?? "",
+                onBaseUrlChange: (next) =>
+                  state.applySettings({ ...state.settings, automationBaseUrl: next }),
+                onApiKeyChange: (next) =>
+                  state.applySettings({ ...state.settings, automationApiKey: next }),
+                onConnect: () => connectAutomation(state as unknown as OpenClawApp),
+                onDisconnect: () => disconnectAutomation(state as unknown as OpenClawApp),
+                onRefresh: () => loadAutomationState(state as unknown as OpenClawApp),
+                onApprove: () => void approveAutomation(state as unknown as OpenClawApp),
+                onSkip: () => void skipAutomation(state as unknown as OpenClawApp),
+                onStop: () => void stopAutomation(state as unknown as OpenClawApp),
+                onRunDemo: () => void queueDemoActions(state as unknown as OpenClawApp),
+              })
             : nothing
         }
 

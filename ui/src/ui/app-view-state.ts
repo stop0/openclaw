@@ -69,6 +69,10 @@ export type AppViewState = {
   chatManualRefreshInFlight: boolean;
   nodesLoading: boolean;
   nodes: Array<Record<string, unknown>>;
+  automationState: import("./controllers/automation.ts").AutomationState | null;
+  automationConnected: boolean;
+  automationConnecting: boolean;
+  automationError: string | null;
   chatNewMessagesBelow: boolean;
   sidebarOpen: boolean;
   sidebarContent: string | null;
